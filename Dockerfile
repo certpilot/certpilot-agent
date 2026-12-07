@@ -11,7 +11,7 @@
 # The agent generates its identity key inside its own state directory and sends
 # no private key anywhere, so that directory must be a volume or enrolment is
 # repeated on every restart.
-FROM --platform=$BUILDPLATFORM golang:1.26-alpine AS builder
+FROM --platform=$BUILDPLATFORM golang:1.27-alpine AS builder
 
 WORKDIR /src
 
@@ -38,7 +38,7 @@ RUN --mount=type=cache,target=/root/.cache/go-build \
     go build -trimpath -ldflags="-s -w ${VERSION:+-X github.com/certpilot/certpilot-agent.Version=$VERSION}" \
       -o /out/certpilot-agent ./cmd/
 
-FROM alpine:3.24
+FROM alpine:3.25
 
 # Upgraded as well as added: the base image is rebuilt less often than its
 # packages are patched.
