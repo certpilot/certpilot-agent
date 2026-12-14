@@ -38,7 +38,7 @@ RUN --mount=type=cache,target=/root/.cache/go-build \
     go build -trimpath -ldflags="-s -w ${VERSION:+-X github.com/certpilot/certpilot-agent.Version=$VERSION}" \
       -o /out/certpilot-agent ./cmd/
 
-FROM alpine:3.24
+FROM alpine:3.25
 
 # Upgraded as well as added: the base image is rebuilt less often than its
 # packages are patched.
